@@ -1,0 +1,407 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   ROOT VARIABLES
+===================================================== */
+
+:root{
+  --accent:#6366f1;
+  --accent2:#a855f7;
+  --gold:#facc15;
+
+  --surface:rgba(255,255,255,0.05);
+  --border:rgba(255,255,255,0.15);
+  --muted:rgba(255,255,255,0.65);
+}
+
+/* =====================================================
+   GLOBAL BASE LAYER
+===================================================== */
+
+@layer base {
+
+  *,
+  *::before,
+  *::after{
+    box-sizing:border-box;
+  }
+
+  html,
+  body,
+  #root{
+    height:100%;
+  }
+
+  body{
+    margin:0;
+    background:#060B2C;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+
+    color:#f5f5f5;
+    line-height:1.6;
+
+    min-width:320px;
+    min-height:100vh;
+
+    text-rendering:optimizeLegibility;
+
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* TEXT */
+
+  h1,h2,h3,h4,h5,h6{
+    font-weight:700;
+    color:white;
+    line-height:1.2;
+  }
+
+  p,span,li{
+    color:rgba(255,255,255,0.85);
+  }
+
+  /* LINKS */
+
+  a{
+    color:#80b3ff;
+    text-decoration:none;
+    transition:color .2s ease;
+  }
+
+  a:hover{
+    color:#a0c4ff;
+  }
+
+  /* BUTTON RESET */
+
+  button{
+    background:transparent;
+    border:none;
+    font:inherit;
+    color:inherit;
+    cursor:pointer;
+  }
+
+  /* IMAGE RESET */
+
+  img{
+    max-width:100%;
+    height:auto;
+    display:block;
+  }
+
+  /* INPUT RESET */
+
+  input,
+  textarea,
+  select{
+    font:inherit;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:inherit;
+  }
+
+  /* TEXT SELECTION */
+
+  ::selection{
+    background:#6366f1;
+    color:white;
+  }
+}
+
+/* =====================================================
+   GLOBAL ANIMATIONS
+===================================================== */
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(14px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* =====================================================
+   TOASTIFY PREMIUM STYLE
+===================================================== */
+
+.Toastify__toast{
+  animation:toastFloat .35s ease;
+
+  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+
+  border-radius:16px;
+  color:white;
+}
+
+@keyframes toastFloat{
+  from{
+    transform:translateY(20px) scale(.95);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+}
+
+/* =====================================================
+   GLASS TOAST
+===================================================== */
+
+.glass-toast{
+  position:relative;
+
+  backdrop-filter:blur(18px);
+  background:rgba(255,255,255,0.08);
+
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.2);
+
+  padding:14px 16px;
+  color:white;
+
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.35),
+    0 0 20px rgba(139,92,246,0.35);
+
+  overflow:hidden;
+}
+
+.glass-toast::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:16px;
+
+  background:linear-gradient(
+    135deg,
+    rgba(99,102,241,0.6),
+    rgba(168,85,247,0.6),
+    rgba(236,72,153,0.6)
+  );
+
+  filter:blur(10px);
+  opacity:0.7;
+  z-index:-1;
+
+  animation:glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse{
+  from{
+    opacity:0.5;
+    filter:blur(10px);
+  }
+  to{
+    opacity:0.9;
+    filter:blur(14px);
+  }
+}
+
+.glass-toast-body{
+  font-size:14px;
+  font-weight:500;
+}
+
+/* =====================================================
+   FOOTER GLASS
+===================================================== */
+
+.footer-glass{
+  margin-top:80px;
+  padding:60px 30px 30px;
+
+  background:rgba(15,22,35,0.7);
+  backdrop-filter:blur(18px);
+
+  border-top:1px solid var(--border);
+  position:relative;
+}
+
+/* gradient glow line */
+
+.footer-glass::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    var(--accent2),
+    transparent
+  );
+}
+
+/* container */
+
+.footer-container{
+  max-width:1300px;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+}
+
+/* logo */
+
+.footer-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.5rem;
+
+  background:linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.footer-logo span{
+  -webkit-text-fill-color:var(--gold);
+}
+
+/* description */
+
+.footer-desc{
+  margin-top:10px;
+  font-size:0.85rem;
+  color:var(--muted);
+  line-height:1.6;
+  max-width:260px;
+}
+
+/* headings */
+
+.footer-heading{
+  font-family:'Syne';
+  font-weight:700;
+  margin-bottom:15px;
+  font-size:0.9rem;
+}
+
+/* links */
+
+.footer-links{
+  list-style:none;
+}
+
+.footer-links li{
+  margin-bottom:8px;
+  font-size:0.82rem;
+  color:var(--muted);
+}
+
+.footer-links a{
+  color:var(--muted);
+  text-decoration:none;
+  transition:all .25s;
+}
+
+.footer-links a:hover{
+  color:var(--accent);
+  transform:translateX(3px);
+}
+
+/* socials */
+
+.footer-socials{
+  display:flex;
+  gap:12px;
+  margin-top:15px;
+}
+
+.footer-socials a{
+  width:34px;
+  height:34px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:8px;
+
+  border:1px solid var(--border);
+  background:var(--surface);
+
+  color:var(--muted);
+
+  transition:all .25s;
+}
+
+.footer-socials a:hover{
+  color:var(--accent);
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+
+/* payments */
+
+.payment-badges{
+  margin-top:15px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.pay-badge{
+  padding:4px 8px;
+  font-size:0.7rem;
+
+  border-radius:6px;
+  border:1px solid var(--border);
+
+  background:var(--surface);
+  color:var(--muted);
+}
+
+/* bottom */
+
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  padding-top:20px;
+
+  border-top:1px solid var(--border);
+
+  font-size:0.75rem;
+  color:var(--muted);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:900px){
+
+  .footer-container{
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+
+@media (max-width:600px){
+
+  .footer-container{
+    grid-template-columns:1fr;
+  }
+
+}

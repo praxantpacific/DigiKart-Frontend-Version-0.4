@@ -1,0 +1,144 @@
+// flyToCart.js
+let animationQueue = Promise.resolve();
+
+/**
+ * Fly product image to Navbar CartButton
+ * @param {HTMLElement} productImg - the clicked product image
+ */
+export function flyToCart(productImg) {
+  const cartIcon = document.getElementById("cart-icon");
+  const badgeEl = document.getElementById("cart-badge");
+
+  if (!cartIcon || !productImg) return;
+
+  // Queue animations for multiple clicks
+  animationQueue = animationQueue.then(() =>
+    runFlyAnimation(productImg, cartIcon, badgeEl)
+  );
+
+  return animationQueue;
+}
+
+function runFlyAnimation(productImg, cartIcon, badgeEl) {
+  return new Promise((resolve) => {
+    const cardRect = productImg.getBoundingClientRect();
+    const cartRect = cartIcon.getBoundingClientRect();
+
+    // Start 400px above the product card
+    const startX = cardRect.left + cardRect.width / 2;
+    const startY = cardRect.top + cardRect.height / 2 - 400;
+
+    // End at the center of the CartButton
+    const endX = cartRect.left + cartRect.width / 2;
+    const endY = cartRect.top + cartRect.height / 2;
+
+    // Clone product image
+    const clone = productImg.cloneNode(true);
+    clone.style.position = "fixed"; // viewport-relative
+    clone.style.left = startX + "px";
+    clone.style.top = startY + "px";
+    clone.style.width = cardRect.width + "px";
+    clone.style.height = cardRect.height + "px";
+    clone.style.borderRadius = "12px";
+    clone.style.zIndex = "9999";
+    clone.style.pointerEvents = "none";
+    clone.style.transform = "translate(-50%, -50%) scale(1)";
+    clone.style.willChange = "transform, opacity";
+    document.body.appendChild(clone);
+
+    // Bezier midpoint above start & end
+    const midX = (startX + endX) / 2 + (Math.random() > 0.5 ? 50 : -50);
+    const midY = Math.min(startY, endY) - Math.max(120, Math.abs(startY - endY) / 2);
+
+    const bezier = (t) => {
+      const x = (1 - t) ** 2 * startX + 2 * (1 - t) * t * midX + t ** 2 * endX;
+      const y = (1 - t) ** 2 * startY + 2 * (1 - t) * t * midY + t ** 2 * endY;
+      return { x, y };
+    };
+
+    const duration = 800;
+    let startTime;
+
+    function animate(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const t = Math.min((timestamp - startTime) / duration, 1);
+      const { x, y } = bezier(t);
+
+      // Shrink and rotate
+      const scaleProgress = 1 - Math.pow(t, 3);
+      const scale = 0.3 + 0.7 * scaleProgress; // ends at 30%
+      const rotate = 20 * t;
+      const opacity = 1 - 0.6 * t;
+
+      clone.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${scale}) rotate(${rotate}deg)`;
+      clone.style.opacity = opacity;
+
+      if (t < 1) requestAnimationFrame(animate);
+      else {
+        clone.remove();
+        resolve();
+        cartImpact(cartIcon, badgeEl);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  });
+}
+
+function cartImpact(cartIcon, badgeEl) {
+  // Cart pop effect
+  cartIcon.classList.add("scale-125");
+  cartIcon.style.transition = "transform 0.2s";
+  setTimeout(() => {
+    cartIcon.classList.remove("scale-125");
+    cartIcon.style.transition = "";
+  }, 200);
+
+  // Badge pulse
+  if (badgeEl) {
+    badgeEl.classList.add("animate-ping");
+    badgeEl.style.background = "linear-gradient(45deg,#f43f5e,#fbbf24,#3b82f6)";
+    setTimeout(() => {
+      badgeEl.classList.remove("animate-ping");
+      badgeEl.style.background = "";
+    }, 400);
+  }
+
+  // Particle burst
+  createParticles(cartIcon);
+}
+
+function createParticles(cartIcon) {
+  const rect = cartIcon.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const colors = ["#f43f5e", "#fbbf24", "#3b82f6", "#10b981", "#8b5cf6"];
+
+  for (let i = 0; i < 12; i++) {
+    const particle = document.createElement("div");
+    particle.style.position = "fixed";
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+    particle.style.width = "6px";
+    particle.style.height = "6px";
+    particle.style.borderRadius = "50%";
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.pointerEvents = "none";
+    particle.style.zIndex = "9999";
+    particle.style.opacity = "1";
+    particle.style.transition = "all 0.6s ease-out";
+    document.body.appendChild(particle);
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = 40 + Math.random() * 30;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+
+    requestAnimationFrame(() => {
+      particle.style.transform = `translate(${dx}px, ${dy}px) scale(0.5)`;
+      particle.style.opacity = "0";
+    });
+
+    setTimeout(() => particle.remove(), 600);
+  }
+}
